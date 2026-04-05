@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Задание 2 - u82257</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 { color: #333; }
+        .task {
+            background: white;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .task h3 { color: #2c5282; margin-top: 0; }
+        .screenshot { margin: 15px 0; text-align: center; }
+        .screenshot img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; }
+        .request {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 12px;
+            overflow-x: auto;
+        }
+        .result {
+            background: #e6fffa;
+            padding: 10px;
+            border-left: 4px solid #38b2ac;
+            font-family: monospace;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>📡 Задание 2: HTTP запросы через Telnet/PuTTY</h1>
+    <p><strong>Студент:</strong> u82257</p>
+    <p><strong>Сервер:</strong> kubsu-dev.ru</p>
+    <p><strong>Дата:</strong> <?php echo date('d.m.Y H:i'); ?></p>
+
+    <div class="task">
+        <h3>1. GET главной страницы (HTTP/1.0)</h3>
+        <div class="request">GET /lab2/ HTTP/1.0<br>Host: u82257.kubsu-dev.ru<br><br></div>
+        <div class="screenshot"><img src="task1.png" alt="Запрос 1"></div>
+    </div>
+
+    <div class="task">
+        <h3>2. GET /lab2/index.php (HTTP/1.1)</h3>
+        <div class="request">GET /lab2/index.php HTTP/1.1<br>Host: u82257.kubsu-dev.ru<br>Connection: close<br><br></div>
+        <div class="screenshot"><img src="task2.png" alt="Запрос 2"></div>
+    </div>
+
+    <div class="task">
+        <h3>3. Размер file.tar.gz (HEAD)</h3>
+        <div class="request">HEAD /lab2/file.tar.gz HTTP/1.1<br>Host: u82257.kubsu-dev.ru<br>Connection: close<br><br></div>
+        <div class="screenshot"><img src="task3.png" alt="Запрос 3"></div>
+    </div>
+
+    <div class="task">
+        <h3>4. Медиатип image.png (HEAD)</h3>
+        <div class="request">HEAD /lab2/image.png HTTP/1.1<br>Host: u82257.kubsu-dev.ru<br>Connection: close<br><br></div>
+        <div class="screenshot"><img src="task4.png" alt="Запрос 4"></div>
+    </div>
+
+    <div class="task">
+        <h3>5. POST комментарий (с 403 Forbidden)</h3>
+        <div class="request">POST /lab2/index.php HTTP/1.1<br>Host: u82257.kubsu-dev.ru<br>Content-Type: application/x-www-form-urlencoded<br>Content-Length: 18<br>Connection: close<br><br>comment=HelloWorld</div>
+        <div class="screenshot"><img src="task5.png" alt="Запрос 5"></div>
+        <div class="result"></div>
+    </div>
+
+    <div class="task">
+        <h3>6. Первые 100 байт file.tar.gz (Range)</h3>
+        <div class="request">GET /lab2/file.tar.gz HTTP/1.1<br>Host: u82257.kubsu-dev.ru<br>Range: bytes=0-99<br>Connection: close<br><br></div>
+        <div class="screenshot"><img src="task6.png" alt="Запрос 6"></div>
+    </div>
+
+    <div class="task">
+        <h3>7. Кодировка index.php (HEAD)</h3>
+        <div class="request">HEAD /lab2/index.php HTTP/1.1<br>Host: u82257.kubsu-dev.ru<br>Connection: close<br><br></div>
+        <div class="screenshot"><img src="task7.png" alt="Запрос 7"></div>
+    </div>
+</body>
+</html>
